@@ -5,6 +5,9 @@
   // Matches the workerd runtime bundled with the pinned wrangler.
   "compatibility_date": "2026-04-26",
   "compatibility_flags": ["nodejs_compat"],
+  // Served on your own domain, not on workers.dev.
+  "workers_dev": false,
+  "routes": [{ "pattern": "matmind.80051221.xyz", "custom_domain": true }],
   "assets": {
     "directory": "dist/client",
     "binding": "ASSETS",
@@ -16,7 +19,7 @@
       "binding": "DB",
       "database_name": "matmind",
       // Your own D1 id: `npx wrangler d1 create matmind` prints it (README, Get your own copy).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "99ab6959-563e-4a56-ba97-eb6cab4473d6",
       "migrations_dir": "migrations"
     }
   ]

@@ -15,3 +15,4 @@ migration-report.json
 scripts/perf/last-run.json
 scripts/perf-failure.png
 scripts/smoke-failure.png
+.claude/
