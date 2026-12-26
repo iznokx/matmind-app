@@ -8,15 +8,20 @@
  * two-step confirms' fuse is the kit's, tokens.css): no inline style and no
  * colour computed here.
  */
+import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
 import { WEEKLY_TARGET_MAX, WEEKLY_TARGET_MIN } from '../../../shared/constants';
+import { PROFILE_SCOPE } from '../../../shared/offmatEntry';
+import { BELTS, isBelt, type Belt } from '../../../shared/rules/types';
 import { apiExportBlob, isSignInRejection } from '../../api/client';
 import { BUILD, buildDateLabel } from '../../buildInfo';
+import { loadProfileBelt, setOffmatEntries } from '../../db/offmat';
 import { haptic } from '../../pwa/haptics';
 import { useSmartBack } from '../../ui/hooks/useSmartBack';
 import { Icon, Minus, Plus } from '../../ui/icons';
 import { Button } from '../../ui/kit/Button';
 import { Card } from '../../ui/kit/Card';
+import { InlineSelect } from '../../ui/kit/InlineSelect';
 import { ListRow } from '../../ui/kit/ListRow';
 import { Screen } from '../../ui/kit/Screen';
 import { SectionLabel } from '../../ui/kit/SectionLabel';
@@ -25,6 +30,7 @@ import { Stack } from '../../ui/kit/Stack';
 import { SwitchRow } from '../../ui/kit/SwitchRow';
 import { toast } from '../../ui/kit/Toast';
 import { setTheme, THEME_OPTIONS, useTheme } from '../../ui/theme';
+import { BELT_NAME } from '../rules/content/labels';
 import { AccountSection } from './AccountSection';
 import { hapticsSupported, setHapticsEnabled, useHapticsEnabled } from './hapticsStore';
 import { setReducedMotion, useReducedMotionPreference } from './motionStore';
@@ -105,8 +111,42 @@ function TrainingSection() {
             </Stack>
           }
         />
+        <BeltRow />
       </Card>
     </section>
+  );
+}
+
+/**
+ * Your belt: the athlete profile's, the one the Rules division edits too, so
+ * the two never disagree and every device follows. "Not set" is offered only
+ * while none is.
+ */
+function BeltRow() {
+  const stored = useLiveQuery(loadProfileBelt, []);
+  const belt = isBelt(stored) ? stored : null;
+  const save = (value: Belt | ''): void => {
+    if (value === '') return;
+    setOffmatEntries([{ scope: PROFILE_SCOPE, key: 'belt', value }]).catch(() =>
+      toast(SETTINGS_COPY.beltFailed, { kind: 'error' }),
+    );
+  };
+  return (
+    <ListRow
+      primary={SETTINGS_COPY.belt}
+      secondary={SETTINGS_COPY.beltHint}
+      trailing={
+        <InlineSelect<Belt | ''>
+          label={SETTINGS_COPY.belt}
+          value={belt ?? ''}
+          onChange={save}
+          options={[
+            ...(belt === null ? [{ value: '' as const, label: SETTINGS_COPY.beltNone }] : []),
+            ...BELTS.map((b) => ({ value: b, label: BELT_NAME[b] })),
+          ]}
+        />
+      }
+    />
   );
 }
 

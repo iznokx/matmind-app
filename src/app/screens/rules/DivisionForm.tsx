@@ -36,7 +36,7 @@ export function parseBorn(text: string): number | null {
 
 export function DivisionForm({ profile, picked = null, year, onSaved }: DivisionFormProps) {
   const id = useId();
-  const [belt, setBelt] = useState<Belt>(profile?.belt ?? picked ?? 'blue');
+  const [belt, setBelt] = useState<Belt>(profile?.belt ?? picked ?? 'white');
   const [bornText, setBornText] = useState(
     profile?.born === null || profile === null ? '' : String(profile.born),
   );

@@ -18,6 +18,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { contrastRatio, cssColorToLegacy, parseCssColor } from '../src/app/ui/color';
+import { PROFILE_BELTS } from '../src/shared/offmatEntry';
 import { code } from './helpers/staticImports';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -85,8 +86,13 @@ describe.each(['light', 'dark'] as const)('Off the mat colours, %s theme', (them
   const t = (name: string) => color(`var(${name})`, theme);
 
   it('text: the embroidery on the belt, a club start time, a session tab icon (>= 4.5:1)', () => {
-    for (const body of [t('--belt-blue'), t('--belt-blue-deep')]) {
-      expect(ratio(t('--belt-ink'), over(t('--belt-stitch'), body))).toBeGreaterThanOrEqual(4.5);
+    for (const rank of PROFILE_BELTS) {
+      const own = rank === 'white' ? '--belt-white' : '--belt';
+      for (const body of [t(`--belt-${rank}`), t(`--belt-${rank}-deep`)]) {
+        expect(ratio(t(`${own}-ink`), over(t(`${own}-stitch`), body)), rank).toBeGreaterThanOrEqual(
+          4.5,
+        );
+      }
     }
     expect(ratio(t('--belt-tape'), t('--om-club-fill'))).toBeGreaterThanOrEqual(4.5);
     expect(ratio(t('--belt-tape'), t('--om-tab-fill'))).toBeGreaterThanOrEqual(4.5);
@@ -98,6 +104,9 @@ describe.each(['light', 'dark'] as const)('Off the mat colours, %s theme', (them
     expect(ratio(over(t('--belt-slot'), bar), bar)).toBeGreaterThanOrEqual(3);
     expect(ratio(over(t('--belt-slot-off'), bar), bar)).toBeGreaterThanOrEqual(3);
     expect(ratio(over(t('--belt-hatch'), bar), bar)).toBeGreaterThanOrEqual(3);
+    const red = t('--belt-black-bar');
+    expect(ratio(t('--belt-tape'), red)).toBeGreaterThanOrEqual(3);
+    expect(ratio(over(t('--belt-black-slot'), red), red)).toBeGreaterThanOrEqual(3);
   });
 
   it('Progress: the bars and sparklines >= 3:1 on the card, the "!" on its amber >= 3:1', () => {
@@ -121,7 +130,9 @@ describe.each(['light', 'dark'] as const)('Off the mat colours, %s theme', (them
 
 describe('the belt and the off-mat styles take their colours from tokens', () => {
   it('the picked week’s column wears its own fill (review s5)', () => {
-    expect(code(OFFMAT_CSS, 'offmat.css')).toMatch(/\.om-chart__col \{\n {2}fill: var\(--om-col\);/);
+    expect(code(OFFMAT_CSS, 'offmat.css')).toMatch(
+      /\.om-chart__col \{\n {2}fill: var\(--om-col\);/,
+    );
   });
 
   it('belt.css and offmat.css hold no raw colour (color-mix of tokens is fine)', () => {

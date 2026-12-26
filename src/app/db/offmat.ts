@@ -11,10 +11,13 @@
 import {
   compScope,
   offmatValueText,
+  PROFILE_SCOPE,
+  readOffmatValue,
   type CompState,
   type CompTypeId,
   type OffmatValue,
   type OffSessionId,
+  type ProfileBelt,
 } from '../../shared/offmatEntry';
 import type { OffmatEntryRow } from '../../shared/types';
 import { notifyLocalMutation } from '../sync/engine';
@@ -449,6 +452,13 @@ export function exhaustOffmatRetriesForTesting(): void {
 /** Every off-mat row on this device (the screen folds them once per change). */
 export function loadOffmatRows(): Promise<OffmatEntryRow[]> {
   return getDb().offmat_entries.toArray();
+}
+
+/** The athlete's belt, or null when none is set (Settings). */
+export async function loadProfileBelt(): Promise<ProfileBelt | null> {
+  const row = await getDb().offmat_entries.get([PROFILE_SCOPE, 'belt']);
+  if (row === undefined) return null;
+  return readOffmatValue(row.scope, row.key, row.value) as ProfileBelt | null;
 }
 
 /**

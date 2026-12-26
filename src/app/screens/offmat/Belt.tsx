@@ -1,25 +1,30 @@
 /**
- * The belt (SPEC §7 "Off the mat"): a blue belt whose black rank bar carries
- * four stripes — 4×4 #1, 4×4 #2, HIIT, the circuits — taped white as the
+ * The belt (SPEC §7 "Off the mat"): the athlete's own belt (the
+ * profile's; white until one is set), whose rank bar (black; red on a black
+ * belt) carries four stripes — 4×4 #1, 4×4 #2, HIIT, the circuits — taped white as the
  * week's sessions get done. CSS only; a stripe fills by transition when its
  * state changes (never on mount, nothing under reduced motion). Shared by
  * the Week view and Today's card.
  */
+import type { ProfileBelt } from '../../../shared/offmatEntry';
 import type { TapeState } from '../../../shared/offmatWeek';
 import { BELT_COPY } from './offmatNames';
 import './belt.css';
 
 export interface BeltProps {
   tapes: readonly [TapeState, TapeState, TapeState, TapeState];
+  /** The athlete's belt; null = not set, drawn white. */
+  belt: ProfileBelt | null;
   /** Today's card: a slimmer belt. */
   compact?: boolean;
 }
 
-export function Belt({ tapes, compact = false }: BeltProps) {
+export function Belt({ tapes, belt, compact = false }: BeltProps) {
   const taped = tapes.filter((tape) => tape === 'done').length;
   return (
     <div
       className={compact ? 'om-belt om-belt--compact' : 'om-belt'}
+      data-belt={belt ?? 'white'}
       role="img"
       aria-label={BELT_COPY.label(taped)}
     >

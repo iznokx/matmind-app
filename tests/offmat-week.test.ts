@@ -54,13 +54,20 @@ const profile = (club: OffmatProfile['club'], spar: OffmatProfile['spar']): Offm
   club,
   spar,
   fcmax: null,
+  belt: null,
   gi: null,
 });
 
 describe('foldOffmat', () => {
   it('starts from the owner’s club schedule and no logs', () => {
     const d = data();
-    expect(d.profile).toEqual({ club: CLUB_DEFAULT, spar: 's4', fcmax: null, gi: null });
+    expect(d.profile).toEqual({
+      club: CLUB_DEFAULT,
+      spar: 's4',
+      fcmax: null,
+      gi: null,
+      belt: null,
+    });
     expect(d.weeks.size).toBe(0);
     expect(d.comps).toEqual([]);
   });
@@ -274,7 +281,7 @@ describe('offPlacement — where the sessions land', () => {
       start: day === 1 ? '07:00' : '19:00',
       end: day === 1 ? '08:00' : '21:00',
     }));
-    const p = offPlacement({ club, spar: 's4', fcmax: null, gi: null });
+    const p = offPlacement({ club, spar: 's4', fcmax: null, gi: null, belt: null });
     expect([p.day.run1, p.day.run2]).toEqual([1, 4]); // Fri is the eve of Sat; Tue is morning-only
   });
 });

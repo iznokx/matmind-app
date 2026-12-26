@@ -175,7 +175,17 @@ function essentialText(e: Essential): { label: string; value: string } {
   }
 }
 
-function Hero({ ctx, items, current }: { ctx: WeekContext; items: Essential[]; current: boolean }) {
+function Hero({
+  ctx,
+  belt,
+  items,
+  current,
+}: {
+  ctx: WeekContext;
+  belt: OffmatData['profile']['belt'];
+  items: Essential[];
+  current: boolean;
+}) {
   const left = items.filter((e) => !e.done);
   const doneCount = items.length - left.length;
   const title =
@@ -199,7 +209,7 @@ function Hero({ ctx, items, current }: { ctx: WeekContext; items: Essential[]; c
         {title}
       </p>
       <p className="om-hero__sub">{sub}</p>
-      <Belt key={ctx.monday} tapes={beltTapes(ctx)} />
+      <Belt key={ctx.monday} tapes={beltTapes(ctx)} belt={belt} />
       <p className="om-hero__stats k-num">
         <span>
           {COPY.statSessions}{' '}
@@ -589,7 +599,7 @@ function WeekBody({
           {card(lead)}
         </section>
       )}
-      <Hero ctx={ctx} items={items} current={current} />
+      <Hero ctx={ctx} belt={data.profile.belt} items={items} current={current} />
       <Essentials ctx={ctx} items={items} current={current} onGo={goTo} />
       <Context data={data} ctx={ctx} todayKey={todayKey} />
       <Strip data={data} ctx={ctx} todayKey={todayKey} />

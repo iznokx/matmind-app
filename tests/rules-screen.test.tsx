@@ -178,7 +178,7 @@ describe('the hub', () => {
     const html = hub('Heel hook (inside or outside)');
     expect(html).toContain('Can I…?');
     expect(html).toMatch(/<select class="k-inselect__native" aria-label="Belt"/);
-    expect(html).toMatch(/<option value="blue" selected="">Blue<\/option>/);
+    expect(html).toMatch(/<option value="white" selected="">White<\/option>/);
     expect(html.match(/class="ru-cani__name"/g)).toHaveLength(1);
     expect(html).toContain('DQ');
     // The way to a real division, and the drill, are there too: one filled button.

@@ -115,6 +115,13 @@ describe('the Week view', () => {
     expect(html).not.toContain('Back to this week');
   });
 
+  it('the belt is the profile’s, white until one is set', () => {
+    expect(week([])).toContain('data-belt="white"');
+    for (const belt of ['white', 'blue', 'purple', 'brown', 'black']) {
+      expect(week([row('profile', 'belt', belt)])).toContain(`data-belt="${belt}"`);
+    }
+  });
+
   it('a week in progress: what is left, stripes taped, the circuits in part', () => {
     const html = week([
       row(WEEK, 'done.run1', 1),

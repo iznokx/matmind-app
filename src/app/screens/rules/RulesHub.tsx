@@ -168,7 +168,7 @@ function CanI({
 }) {
   const id = useId();
   const [query, setQuery] = useState(asked);
-  const [belt, setBelt] = useState<Belt>('blue');
+  const [belt, setBelt] = useState<Belt>('white');
   const asking = query.trim() !== '';
   const techs = asking ? searchTechniques(query) : [];
   const athlete: RulesProfile = profile ?? { belt, born: null, masters: false };

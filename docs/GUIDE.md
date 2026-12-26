@@ -186,7 +186,7 @@ The week's conditioning around the club, from the planner's research report: two
 a **HIIT 20/10** and two bodyweight **strength circuits**, placed on your free days (never a
 4×4 the day before the big sparring session). The week opens on the **next session**, ready to
 start, with its steps at this week's dose and "Why this exercise"; once ticked, it opens on its
-log: the day, the RPE, the distances and heart rates, the rounds or the reps. A blue **belt** tapes
+log: the day, the RPE, the distances and heart rates, the rounds or the reps. Your **belt** (its colour is in Settings) tapes
 a stripe for each one done. **Guided timers** have the screen to themselves, beep 3-2-1 before each
 step and vibrate on each change, keeping the screen on, and "Log to my week" ticks the session.
 **Progress** charts twelve weeks, and **Compete** counts down to your next competition: what this

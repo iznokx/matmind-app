@@ -75,7 +75,7 @@ export function OffmatTodayCard({ now, onNavigate }: OffmatTodayCardProps) {
           {COPY.title}
         </TextLink>
       }
-      aside={<Belt tapes={today.tapes} compact />}
+      aside={<Belt tapes={today.tapes} belt={today.belt} compact />}
       className="td-offmat"
     >
       <div>

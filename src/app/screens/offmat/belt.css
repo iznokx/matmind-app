@@ -1,6 +1,7 @@
 /* ─── The belt (SPEC §7 "Off the mat") ──────────────────────────────────────
    om-belt BEM on the --belt-* tokens. The body carries faint stitching (a
    repeating gradient), the bar holds four stripes, the tip closes the belt.
+   `data-belt` picks the colours (`--om-belt-*`, white in tokens.css): a black belt's bar is red.
    A stripe's tape (::after) unrolls with a transform transition — only when
    its state changes, and the duration token is 0 under reduced motion. */
 
@@ -9,7 +10,43 @@
   height: 52px;
   border-radius: var(--r-xs);
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px var(--belt-edge);
+  box-shadow: inset 0 0 0 1px var(--om-belt-edge);
+}
+
+.om-belt[data-belt='blue'] {
+  --om-belt-ink: var(--belt-ink);
+  --om-belt-stitch: var(--belt-stitch);
+  --om-belt-edge: var(--belt-edge);
+  --om-belt-body: var(--belt-blue);
+  --om-belt-deep: var(--belt-blue-deep);
+}
+
+.om-belt[data-belt='purple'] {
+  --om-belt-ink: var(--belt-ink);
+  --om-belt-stitch: var(--belt-stitch);
+  --om-belt-edge: var(--belt-edge);
+  --om-belt-body: var(--belt-purple);
+  --om-belt-deep: var(--belt-purple-deep);
+}
+
+.om-belt[data-belt='brown'] {
+  --om-belt-ink: var(--belt-ink);
+  --om-belt-stitch: var(--belt-stitch);
+  --om-belt-edge: var(--belt-edge);
+  --om-belt-body: var(--belt-brown);
+  --om-belt-deep: var(--belt-brown-deep);
+}
+
+.om-belt[data-belt='black'] {
+  --om-belt-ink: var(--belt-ink);
+  --om-belt-stitch: var(--belt-stitch);
+  --om-belt-edge: var(--belt-edge);
+  --om-belt-body: var(--belt-black);
+  --om-belt-deep: var(--belt-black-deep);
+  --om-belt-bar: var(--belt-black-bar);
+  --om-belt-slot: var(--belt-black-slot);
+  --om-belt-slot-off: var(--belt-black-slot);
+  --om-belt-hatch: var(--belt-black-slot);
 }
 
 .om-belt--compact {
@@ -20,8 +57,8 @@
 .om-belt__body,
 .om-belt__tip {
   background:
-    repeating-linear-gradient(180deg, transparent 0 5px, var(--belt-stitch) 5px 6px),
-    linear-gradient(180deg, var(--belt-blue) 0%, var(--belt-blue-deep) 100%);
+    repeating-linear-gradient(180deg, transparent 0 5px, var(--om-belt-stitch) 5px 6px),
+    linear-gradient(180deg, var(--om-belt-body) 0%, var(--om-belt-deep) 100%);
 }
 
 .om-belt__body {
@@ -34,7 +71,7 @@
 
 .om-belt__emb {
   overflow: hidden;
-  color: var(--belt-ink);
+  color: var(--om-belt-ink);
   font-size: var(--fs-caption);
   font-weight: 600;
   letter-spacing: 0.2em;
@@ -50,7 +87,7 @@
   gap: 9%;
   width: min(46%, 220px);
   padding-inline: 9%;
-  background: var(--belt-bar);
+  background: var(--om-belt-bar);
 }
 
 .om-belt--compact .om-belt__bar {
@@ -76,18 +113,18 @@
   content: '';
   position: absolute;
   inset: 0;
-  border: 1.5px dashed var(--belt-slot);
+  border: 1.5px dashed var(--om-belt-slot);
   border-radius: 1px;
 }
 
 .om-tape--part::before {
   border: 0;
-  background: repeating-linear-gradient(135deg, var(--belt-hatch) 0 3px, transparent 3px 7px);
+  background: repeating-linear-gradient(135deg, var(--om-belt-hatch) 0 3px, transparent 3px 7px);
 }
 
 .om-tape--off::before {
   border-style: dotted;
-  border-color: var(--belt-slot-off);
+  border-color: var(--om-belt-slot-off);
 }
 
 /* The tape itself, always present and folded up: a stripe taped while on

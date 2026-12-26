@@ -3368,7 +3368,9 @@ notes:audit` (§2 scripts).
   target** stepper: 1–7 active days a week, default 5, `matmind.weekly-target`, said as what it
   counts, "Days a week you review or rehearse"; "Fewer days" / "More
   days" are `.k-iconbtn`s disabled at the bounds, and a tap re-evaluates the weeks-on-track
-  line on Today and in the Review summary live), **Appearance** (Theme System / Dark / Light,
+  line on Today and in the Review summary live; and **Belt**, an `InlineSelect` on the profile's
+  synced `belt` (§3), the one the Rules division edits too: it colours the Off the mat belt; "Not
+  set" only while none is), **Appearance** (Theme System / Dark / Light,
   `matmind.theme`; Text size S / M / L / XL, `matmind.text-size` — every type size scales, taps
   and spacing do not; "Reduce motion", `matmind.reduced-motion` — §8; and "Haptics",
   `matmind.haptics`, disabled where the browser cannot vibrate), **AI** (the AI toggle hides AI
@@ -3434,8 +3436,9 @@ notes:audit` (§2 scripts).
   ticked here it keeps its place ("Done today"), so its log is under the thumb that ticked it, and
   a tick or an untick under "The other sessions" swaps nothing (review 2026-12-17); the next one
   takes the place on the next visit;
-  the hero — what is left ("2 essentials left", "Week complete") and **the belt**: a
-  blue belt whose black rank bar carries four stripes (4×4 #1, 4×4 #2, HIIT, the circuits —
+  the hero — what is left ("2 essentials left", "Week complete") and **the belt**: the
+  athlete's own (the profile's `belt`, set in Settings → Training or in Rules; white until one is
+  set), whose rank bar (black; red on a black belt) carries four stripes (4×4 #1, 4×4 #2, HIIT, the circuits —
   half-taped when one circuit is done) that tape white as sessions get done (a transition on
   change, never on mount, none under reduced motion; `--belt-*` tokens, §8); the essentials
   (one per pillar still required, the weigh-in, the 4×4 measures), each a button that goes to its
@@ -3868,7 +3871,9 @@ screen the hidden shell kept.
   ≥ 3:1 on every step.
   **Lines**: the Okabe-Ito categories `--cat-sweep/pass/submission/transition/escape/takedown/
 other/position` and `--on-cat`, the glyph on one; the rehearse phases
-  `--phase-cyan/green/red/yellow`; and Off the mat's (§7): the belt `--belt-blue/blue-deep/
+  `--phase-cyan/green/red/yellow`; and Off the mat's (§7): the belt, a body and its shade per rank
+  (`--belt-white/blue/purple/brown/black` and `-deep`), white's own `--belt-white-ink/stitch/edge`,
+  black's red `--belt-black-bar` and its `--belt-black-slot`, and `--belt-
 stitch/bar/tape/tape-edge/slot/slot-off/hatch/ink/edge` (the same in both themes: it is a belt,
   not a surface), the strip's club block `--om-club-fill` and the session cards' kind tab
   `--om-tab-fill` (the bar in light, lifted in dark, where the bar would vanish into the card),
