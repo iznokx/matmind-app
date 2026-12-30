@@ -13,6 +13,7 @@ import { useEffect, useState } from 'react';
 import { WEEKLY_TARGET_MAX, WEEKLY_TARGET_MIN } from '../../../shared/constants';
 import { PROFILE_SCOPE } from '../../../shared/offmatEntry';
 import { BELTS, isBelt, type Belt } from '../../../shared/rules/types';
+import { chooseLang, LANG_OPTIONS, readLang } from '../../../i18n/lang';
 import { apiExportBlob, isSignInRejection } from '../../api/client';
 import { BUILD, buildDateLabel } from '../../buildInfo';
 import { loadProfileBelt, setOffmatEntries } from '../../db/offmat';
@@ -151,7 +152,27 @@ function BeltRow() {
 }
 
 /**
- * Appearance (S-1..S-4), in order: theme, text size, reduce motion, haptics.
+ * The app's language. The texts are picked as the modules load, so a new one
+ * reloads the page. Each language is named in itself.
+ */
+function LanguageRow() {
+  return (
+    <div className="st-pref">
+      <div className="st-pref__label">{SETTINGS_COPY.language}</div>
+      <SegmentedControl
+        options={LANG_OPTIONS}
+        value={readLang()}
+        onChange={(lang) => {
+          if (!chooseLang(lang)) toast(SETTINGS_COPY.languageFailed, { kind: 'error' });
+        }}
+        ariaLabel={SETTINGS_COPY.language}
+      />
+    </div>
+  );
+}
+
+/**
+ * Appearance (S-1..S-4), in order: language, theme, text size, reduce motion, haptics.
  * Each control writes its store and the store owns the effect (`<html
  * data-text-size>`, the gate inside `haptic()`), so nothing else here reads
  * them. SegmentedControl fires its own tick — no second haptic (S-2).
@@ -172,6 +193,7 @@ function AppearanceSection() {
     <section>
       <SectionLabel as="h2">{SETTINGS_COPY.appearance}</SectionLabel>
       <Card padding="none">
+        <LanguageRow />
         <div className="st-pref">
           <div className="st-pref__label">Theme</div>
           <SegmentedControl

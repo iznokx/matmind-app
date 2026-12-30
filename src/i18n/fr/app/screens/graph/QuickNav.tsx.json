@@ -1,0 +1,23 @@
+{
+  "Positions with no technique": "Positions sans technique",
+  "Techniques with no leads-to": "Techniques sans suite",
+  "A-game never reviewed": "A-game jamais révisé",
+  "Every position has an option": "Chaque position a une option",
+  "Every technique leads somewhere": "Chaque technique mène quelque part",
+  "All A-game techniques reviewed": "Tout l’A-game a été révisé",
+  "Gaps ({0})": "Manques ({0})",
+  "Tonight’s drill": "Le drill de ce soir",
+  "Open Capture": "Ouvrir Capture",
+  "1 technique leads here": "1 technique mène ici",
+  "{0} techniques lead here": "{0} techniques mènent ici",
+  "not in library": "pas dans la bibliothèque",
+  "ease {0}": "facilité {0}",
+  "Go": "Y aller",
+  "Rehearse chain": "Répéter l’enchaînement",
+  "No chain from {0} yet": "Pas encore d’enchaînement depuis {0}",
+  "this position": "cette position",
+  "No techniques.": "Aucune technique.",
+  "Lists": "Listes",
+  "g-qn-tab is-active": null,
+  "Close": "Fermer"
+}

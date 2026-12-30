@@ -27,6 +27,7 @@
     "scripts/demo/*.ts",
     "scripts/dedup-eval/*.ts",
     "scripts/format-eval/*.ts",
+    "scripts/i18n/*.ts",
     "scripts/rules/*.ts",
     "scripts/lib/*.ts",
     "scripts/notes/*.ts",

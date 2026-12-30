@@ -26,6 +26,7 @@
     "notes:audit": "tsx scripts/notes/audit.ts",
     "rules:revs": "tsx scripts/rules/revs.ts && prettier --write src/shared/rules/itemRevs.ts",
     "content:fill:local": "wrangler d1 execute matmind --local -y --file migrations/0006_content_fill.sql && wrangler d1 execute matmind --local -y --file migrations/0008_standing_takedowns.sql",
+    "i18n": "tsx scripts/i18n/sheet.ts",
     "icons": "node scripts/build-icons.mjs",
     "deploy": "npm run build && wrangler deploy"
   },

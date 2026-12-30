@@ -1,0 +1,20 @@
+{
+  "From {0}": "Depuis {0}",
+  "Tap where you want to get to": "Touche ta destination",
+  "Tap the position you want to reach": "Touche la position que tu veux atteindre",
+  "Chain player": "Lecteur d’enchaînement",
+  "Tap the position you start from": "Touche ta position de départ",
+  "In focus": "Focus",
+  "From {0} to {1}": "De {0} à {1}",
+  "step": "étape",
+  "In the same position: nothing to rehearse between them": "Dans la même position : rien à répéter entre les deux",
+  "Close the path": "Fermer le chemin",
+  "Rehearse": "Répéter",
+  "Cancel": "Annuler",
+  "Arrange": "Disposer",
+  "Drag a position to move it": "Glisse une position pour la déplacer",
+  "Done": "Terminé",
+  "Exit focus": "Quitter le focus",
+  "In hand": "En cours",
+  "{0}. Nothing leads the other way yet": "{0}. Rien ne mène encore dans l’autre sens"
+}

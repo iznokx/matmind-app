@@ -14,6 +14,8 @@ export const SETTINGS_COPY = {
   // An active day = one review or rehearsal (shared/constants DEFAULT_WEEKLY_TARGET).
   weeklyTargetHint: 'Days a week you review or rehearse',
 
+  language: 'Language',
+  languageFailed: 'This browser could not keep the choice.',
   belt: 'Belt',
   beltHint: 'Colours your Off the mat belt and sets your division in Rules',
   beltNone: 'Not set',

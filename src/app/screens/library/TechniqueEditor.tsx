@@ -25,7 +25,7 @@ import {
   type CardFields,
 } from '../../../shared/dedup';
 import type { ConceptRow, PositionRow, TechniqueRow } from '../../../shared/types';
-import { isReference, REFERENCE_TYPE } from '../../../shared/reviewCard';
+import { isReference } from '../../../shared/reviewCard';
 import {
   deleteTechnique,
   setTechniqueConcept,
@@ -33,7 +33,6 @@ import {
   useTechnique,
   writeTechnique,
 } from '../../db/repo';
-import { categoryLabel } from '../../ui/category';
 import { Card } from '../../ui/kit/Card';
 import { ConfirmButton } from '../../ui/kit/ConfirmButton';
 import { Field } from '../../ui/kit/Field';
@@ -615,7 +614,7 @@ function TechniqueForm({
             ) : (
               // A page has no type to pick: "Review card", under Options, decides it.
               <Field label={FIELD_LABELS.type}>
-                <p className="lb-ed__fixed">{categoryLabel(REFERENCE_TYPE)} page</p>
+                <p className="lb-ed__fixed">Reference page</p>
               </Field>
             )}
 

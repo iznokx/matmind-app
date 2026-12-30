@@ -70,8 +70,25 @@ export function categoryName(type: string): TechniqueTypeName {
     : 'other';
 }
 
+/** The known types' words: a type of the learner's own shows as typed. */
+const TYPE_WORDS: ReadonlyMap<string, string> = new Map([
+  ['sweep', 'Sweep'],
+  ['pass', 'Pass'],
+  ['submission', 'Submission'],
+  ['transition', 'Transition'],
+  ['escape', 'Escape'],
+  ['takedown', 'Takedown'],
+  ['guard', 'Guard'],
+  ['top', 'Top'],
+  ['bottom', 'Bottom'],
+  ['other', 'Other'],
+  ['reference', 'Reference'],
+]);
+
 /** A type as a word on its own: "Sweep", "Reference" (the data is lower-case). */
 export function categoryLabel(type: string): string {
+  const known = TYPE_WORDS.get(type);
+  if (known !== undefined) return known;
   return type.charAt(0).toUpperCase() + type.slice(1);
 }
 

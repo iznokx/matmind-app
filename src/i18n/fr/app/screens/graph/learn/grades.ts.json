@@ -1,0 +1,7 @@
+{
+  "Recall · {0} graded": "Rappel · {0} notée{=outcomes.size > 1 ? 's' : ''}",
+  "{0} · {1} got it": "{0} · {1} trouvée{=hits > 1 ? 's' : ''}",
+  "{0} · {1} logged only, schedule unchanged": "{0} · {1} enregistrée{=logged > 1 ? 's' : ''} seulement, calendrier inchangé",
+  "Sure: {0}/{1} right": "Sûr : {0}/{1} justes",
+  "Unsure: {0}/{1} right": "Pas sûr : {0}/{1} justes"
+}

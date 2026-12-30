@@ -7,8 +7,8 @@
  * load it.
  */
 
-/** A leading "When" / "If" the learner typed into the trigger itself. */
-const LEADING_CONNECTIVE = /^(?:when|if)\b[\s,:]*/iu;
+/** A leading "When" / "If" (or "Quand" / "Si"…) the learner typed into the trigger itself. */
+const LEADING_CONNECTIVE = /^(?:when|if|quand|lorsque|si)\b[\s,:]*/iu;
 /** A lone "A" before another word: the article, never an initialism. */
 const LEADING_ARTICLE = /^A\s+\S/u;
 

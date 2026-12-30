@@ -21,6 +21,10 @@ const normalise = (text: string): string =>
 /** `text` as a literal inside a regular expression. */
 const escapeRe = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/** A technique's keywords; French adds its own to the English one ("leg lock|clé de jambe"). */
+const keywords = (tech: TechClass): string[] =>
+  TECH_KEYWORDS[tech].flatMap((words) => words.split('|'));
+
 /** `query` holds `text` as whole words, its last word perhaps in the plural. */
 const holdsWords = (query: string, text: string): boolean =>
   new RegExp(`(^| )${escapeRe(text)}(e?s)?( |$)`).test(query);
@@ -54,7 +58,7 @@ export function searchTechniques(query: string): TechClass[] {
   const oneWord = !q.includes(' ');
   const stems = singulars(q);
   const found = TECH_CLASSES.filter((tech) => {
-    const keys = TECH_KEYWORDS[tech].map(normalise);
+    const keys = keywords(tech).map(normalise);
     const texts = [normalise(TECH_NAME[tech]), ...keys];
     return (
       texts.some((t) => t.startsWith(q) || holdsWords(q, t)) ||
@@ -95,7 +99,7 @@ export const RULE_PAGES: readonly RulePage[] = [
     kind: 'technique',
     name: TECH_NAME[tech],
     hint: RULES_COPY.canIAsk,
-    words: TECH_KEYWORDS[tech],
+    words: keywords(tech),
     to: rulesCanIPath(TECH_NAME[tech]),
   })),
   ...EXPLAINER_TOPICS.map((topic): RulePage => ({

@@ -6,6 +6,7 @@ import { defineConfig, type Plugin, type Rollup } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { configDefaults } from 'vitest/config';
+import { french } from './scripts/i18n/plugin';
 
 /** React's own packages — the `react-vendor` chunk (see manualChunks). */
 const REACT_CORE = /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/;
@@ -235,6 +236,8 @@ export default defineConfig({
   plugins: [
     xyflowTreeShaking(),
     devHookGuard(),
+    // The unit tests read the English sources as they are.
+    ...(process.env.VITEST ? [] : [french()]),
     react(),
     VitePWA({
       // "prompt" is mandatory (§11): autoUpdate breaks running sessions and

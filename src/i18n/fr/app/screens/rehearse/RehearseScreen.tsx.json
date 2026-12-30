@@ -1,0 +1,19 @@
+{
+  "Could not log the rehearsal": "Impossible de noter la répétition",
+  "your technique": "ta technique",
+  "Get comfortable.": "Installe-toi confortablement.",
+  "Find a quiet spot. Close your eyes between prompts.": "Trouve un endroit calme. Ferme les yeux entre les consignes.",
+  "second": "seconde",
+  "{0} left in {1}": "{1} : encore {0}",
+  "Rehearsing {0}": "Répétition : {0}",
+  "End session": "Terminer la séance",
+  "Phases of this session": "Phases de cette séance",
+  "Mute transition beeps": "Couper les bips de transition",
+  "Unmute transition beeps": "Réactiver les bips de transition",
+  "Resume session": "Reprendre la séance",
+  "Pause session": "Mettre la séance en pause",
+  "Paused": "En pause",
+  "Tap anywhere to resume": "Touche l’écran pour reprendre",
+  "Take a moment. Open your eyes slowly.": "Prends un instant. Ouvre les yeux doucement.",
+  "Journal any insights before they fade.": "Note tes prises de conscience avant qu’elles ne s’effacent."
+}

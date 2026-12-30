@@ -1,0 +1,6 @@
+{
+  "Nothing to quiz yet: add leads-to links": "Pas encore de quiz possible : ajoute des liens « mène à »",
+  "Quiz ended: {0} answered": "Quiz terminé : {0} réponse{=n > 1 ? 's' : ''}",
+  "The map changed: quiz ended": "La carte a changé : quiz terminé",
+  "Could not save the grade": "Impossible d’enregistrer la note"
+}

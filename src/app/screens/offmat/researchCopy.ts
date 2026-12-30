@@ -7,11 +7,7 @@
  * (tests/fixtures/offmat-fr.json).
  */
 import type { WeightAdvice, WeightRowId } from '../../../shared/offmatComp';
-import type {
-  CompCheckId,
-  ForceExerciseId,
-  PullVariant,
-} from '../../../shared/offmatEntry';
+import type { CompCheckId, ForceExerciseId, PullVariant } from '../../../shared/offmatEntry';
 import type {
   ExerciseCode,
   ForceUnit,

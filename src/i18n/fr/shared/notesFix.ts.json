@@ -1,0 +1,14 @@
+{
+  "NFC": null,
+  "long step": "étape longue|étapes longues",
+  "crowded step": "étape chargée|étapes chargées",
+  "{0} grouped under titles": "{0} regroupée{=n > 1 ? 's' : ''} sous des titres",
+  "long section": "longue section|longues sections",
+  "{0} moved up": "{0} remonté{=n > 1 ? 's' : ''}",
+  "deep detail": "détail trop imbriqué|détails trop imbriqués",
+  "{0} as steps": "{0} en étapes",
+  "numbered line": "ligne numérotée|lignes numérotées",
+  "indents on the 2-space grid": "retraits sur la grille de 2 espaces",
+  "section titles as \"###\"": "titres de section en « ### »",
+  "{0} split": "{0} découpée{=n > 1 ? 's' : ''}"
+}

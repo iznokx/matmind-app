@@ -1,0 +1,20 @@
+{
+  "{0} due": "{0} à réviser",
+  "{0} new": "{0} nouvelle{=n > 1 ? 's' : ''}",
+  "This week's theme": "Thème de la semaine",
+  "Review asks only these positions this week: their cards and the cards that lead into them. Every one comes up once, then again when it is due.": "Cette semaine, la révision ne porte que sur ces positions : leurs fiches et celles qui y mènent. Chacune passe une fois, puis revient quand elle est à réviser.",
+  "Positions": "Positions",
+  "Thematic pages": "Pages thématiques",
+  "card": "fiche",
+  "entry": "entrée",
+  "entries": "entrées",
+  "never a theme": "jamais en thème",
+  "current theme": "thème actuel",
+  "last theme {0} wk ago": "en thème il y a {0} sem.",
+  "Set theme ({0})": "Choisir ce thème ({0})",
+  "Set theme": "Choisir ce thème",
+  "Pick at least one position.": "Choisis au moins une position.",
+  "Up to {0} positions in one theme.": "{0} positions maximum par thème.",
+  "No review cards yet. Capture a technique first.": "Pas encore de fiche à réviser. Capture d’abord une technique.",
+  "Could not save the theme. Try again.": "Impossible d’enregistrer le thème. Réessaie."
+}

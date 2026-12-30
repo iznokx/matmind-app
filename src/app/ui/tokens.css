@@ -2103,7 +2103,12 @@ button {
   font-size: var(--fs-small);
   line-height: var(--lh-small);
   font-weight: 600;
-  text-transform: capitalize;
+  /* ::first-letter needs a block; French words are not all capitalised. */
+  display: inline-block;
+}
+
+.k-mastery__label::first-letter {
+  text-transform: uppercase;
 }
 
 .k-mastery--due .k-mastery__label {

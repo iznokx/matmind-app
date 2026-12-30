@@ -1,0 +1,15 @@
+{
+  "10 minutes, good session. Finish?": "10 minutes, bonne séance. On termine ?",
+  "Finish": "Terminer",
+  "No chain from {0} yet": "Pas encore d’enchaînement depuis {0}",
+  "Nothing revealed, so not logged": "Rien n’a été révélé, donc rien n’est enregistré",
+  "Branched: {0}": "Bifurcation : {0}",
+  " · {0} not graded (no longer {1})": " · {0} sans note (plus à réviser)",
+  "a review card": null,
+  "review cards": null,
+  "Graded {0}: {1} advanced{2}{3}": "Notes données : {0}, dont {1} qui avance{=a.advanced > 1 ? 'nt' : ''}{2}{3}",
+  "Chain cancelled": "Enchaînement annulé",
+  "Rehearsal not logged": "Répétition non enregistrée",
+  "Log anyway": "Enregistrer quand même",
+  " · {0} failed": " · {0} en échec"
+}

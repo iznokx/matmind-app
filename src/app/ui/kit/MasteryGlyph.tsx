@@ -11,6 +11,7 @@
  */
 import type { MasteryLevel } from '../../../shared/srs';
 import type { SrsStatus } from '../../../shared/types';
+import { MASTERY_WORDS } from '../masteryWords';
 
 /** The fill a status stands for when the caller gives no level. */
 export const STATUS_LEVEL: Readonly<Record<SrsStatus, MasteryLevel>> = {
@@ -55,9 +56,9 @@ export function MasteryGlyph({
     .join(' ');
   const fill = status === 'due' ? (level ?? STATUS_LEVEL.due) : STATUS_LEVEL[status];
   return (
-    <span className={classes} role="img" aria-label={`Mastery: ${status}`}>
+    <span className={classes} role="img" aria-label={`Mastery: ${MASTERY_WORDS[status]}`}>
       <i className="k-stop" data-level={fill} aria-hidden="true" />
-      {label && <span className="k-mastery__label">{status}</span>}
+      {label && <span className="k-mastery__label">{MASTERY_WORDS[status]}</span>}
     </span>
   );
 }

@@ -285,16 +285,16 @@ describe('the sections, what you change most first', () => {
 
 // ─── Appearance (S-1..S-4) ────────────────────────────────────────────────────
 
-describe('Appearance: theme, text size, reduce motion, haptics (S-1..S-4)', () => {
-  it('holds, in order, two segmented controls (Theme, Text size) and two switches (Reduce motion, Haptics)', () => {
+describe('Appearance: language, theme, text size, reduce motion, haptics (S-1..S-4)', () => {
+  it('holds, in order, three segmented controls (Language, Theme, Text size) and two switches (Reduce motion, Haptics)', () => {
     const app = section(renderSettings(), 'Appearance');
     const groups = [...app.matchAll(/role="radiogroup" aria-label="([^"]+)"/g)].map((m) => m[1]);
     const switches = [
       ...app.matchAll(/role="switch" aria-checked="\w+" aria-label="([^"]+)"/g),
     ].map((m) => m[1]);
-    expect(groups).toEqual(['Theme', 'Text size']);
+    expect(groups).toEqual(['Language', 'Theme', 'Text size']);
     expect(switches).toEqual(['Reduce motion', 'Haptics']);
-    const at = ['Theme', 'Text size', 'Reduce motion', 'Haptics'].map((n) =>
+    const at = ['Language', 'Theme', 'Text size', 'Reduce motion', 'Haptics'].map((n) =>
       app.indexOf(`aria-label="${n}"`),
     );
     expect([...at].sort((a, b) => a - b)).toEqual(at);

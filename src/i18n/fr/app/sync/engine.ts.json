@@ -1,0 +1,17 @@
+{
+  "this window runs an older version: reload it to sync": "cette fenêtre utilise une ancienne version : recharge-la pour synchroniser",
+  "OutdatedBundleError": null,
+  "invalid mutation": "modification non valide",
+  "{0} change(s) could not sync": "{0} modification{=invalid.length > 1 ? 's' : ''} non synchronisée{=invalid.length > 1 ? 's' : ''}",
+  "the video “{0}”": "la vidéo « {0} »",
+  "the Inbox note “{0}”": "la note à classer « {0} »",
+  "an Inbox note": "une note à classer",
+  "the concept “{0}” on “{1}”": "le concept « {0} » sur « {1} »",
+  "a concept tag": "un concept associé",
+  "an edit to {0} was overwritten (kept on server history)": "une modification de {0} a été remplacée (gardée dans l’historique du serveur)",
+  "sync preflight failed": null,
+  "sync catch-up failed": null,
+  "This window runs an older version of MatMind: reload it to sync.": "Cette fenêtre utilise une ancienne version de MatMind : recharge-la pour synchroniser.",
+  "bootstrap: outbox failed to drain": null,
+  "a video": "une vidéo"
+}

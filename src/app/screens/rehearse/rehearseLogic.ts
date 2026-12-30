@@ -162,22 +162,22 @@ export function promptIndexAt(
  * into it — so the legacy prompt cadence is untouched.
  */
 export const PETTLEP_PROMPTS: Readonly<Record<string, readonly string[]>> = {
-  'Grip Feel': [
+  ['Grip Feel']: [
     'Feel your stance — knees bent, weight forward, breathing steady.',
     "Hear the mats, the room, your coach's voice.",
     'Notice the calm focus you want when this goes live.',
   ],
-  'Step-Through': [
+  ['Step-Through']: [
     'Your hips are under you. Real time, no fast-forward.',
     'The mat is cold under your knee, the gi rough in your palm.',
     'Feel the quiet confidence of a rep you own.',
   ],
-  'Adversity Response': [
+  ['Adversity Response']: [
     'Stay in your body — base wide, chin tucked, breathing.',
     'The noise of the room fades; only their weight matters.',
     'Notice the frustration and let it pass into curiosity.',
   ],
-  'Technique Chaining': [
+  ['Technique Chaining']: [
     'Move at match speed, first person, eyes on their hips.',
     'Hear the timer, the slap of the mat, your own breath.',
     'Feel the pleasure of the chain clicking — steady, not rushed.',

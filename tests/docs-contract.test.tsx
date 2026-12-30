@@ -1268,7 +1268,7 @@ const testSites = (): number =>
  * `npm test`, write its count into the guide, and set both numbers here
  * together; the failure message prints today's static count.
  */
-const SUITE_PIN: SuitePin = { tests: 6250, sites: 6131 };
+const SUITE_PIN: SuitePin = { tests: 6255, sites: 6136 };
 
 /** The guide's "**Verification**: N unit tests" as a number (NaN when the line is gone). */
 const guideTestCount = (): number =>

@@ -56,13 +56,7 @@ export const OFFMAT_TODAY_COPY = {
 } as const;
 
 export type OffmatTodayState =
-  | 'planned'
-  | 'done'
-  | 'competition'
-  | 'complete'
-  | 'rest'
-  | 'club'
-  | 'free';
+  'planned' | 'done' | 'competition' | 'complete' | 'rest' | 'club' | 'free';
 
 export interface OffmatTodayModel {
   state: OffmatTodayState;

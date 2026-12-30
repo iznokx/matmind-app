@@ -1,0 +1,14 @@
+{
+  "Grading {0} / {1}": "Notes en cours {0} / {1}",
+  "Graded {0} / {1}": "Notées {0} / {1}",
+  "Chain complete": "Enchaînement terminé",
+  "Ended at a dead end.": "Terminé sur une impasse.",
+  "Step {0}: not revealed": "Étape {0} : non révélée",
+  "Got it": "Trouvé",
+  "Missed": "Raté",
+  "Grade what you recalled (": "Noter ce que tu as retrouvé (",
+  "Done": "Terminé",
+  "1 step": "1 étape",
+  "{0} steps": "{0} étapes",
+  "{0}: recalled?": "{0} : retrouvée ?"
+}

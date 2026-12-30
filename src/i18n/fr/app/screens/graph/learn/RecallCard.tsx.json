@@ -1,0 +1,15 @@
+{
+  "g-recall-btn g-recall-hit": null,
+  "g-recall-btn g-recall-miss": null,
+  "Got it": "Trouvé",
+  "Missed": "Raté",
+  "Skip and show the name": "Passer et montrer le nom",
+  "Preview": "Aperçu",
+  "How sure are you?": "À quel point es-tu sûr ?",
+  "Sure": "Sûr",
+  "Unsure": "Pas sûr",
+  "Reveal": "Révéler",
+  "Grade 0–5": "Note de 0 à 5",
+  "Recall: hidden technique": "Rappel : technique cachée",
+  "Recall: {0}": "Rappel : {0}"
+}

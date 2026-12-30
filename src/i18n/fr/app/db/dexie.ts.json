@@ -1,0 +1,15 @@
+{
+  "rowPk: {0}.{1} is not a string": null,
+  "rowPk: no pk columns for {0}": null,
+  "id, sort_order": null,
+  "id, position_id": null,
+  "id, layer": null,
+  "[technique_id+concept_id], technique_id, concept_id": null,
+  "technique_id, next_review": null,
+  "id, technique_id, reviewed_at, [technique_id+reviewed_at]": null,
+  "id, completed_at": null,
+  "id, status, created_at": null,
+  "opId, queuedAt, pkKey": null,
+  "opId, deadLetteredAt": null,
+  "id, item_id, reviewed_at": null
+}

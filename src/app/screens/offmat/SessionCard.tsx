@@ -124,7 +124,9 @@ function Steps({ s, profile }: { s: PlannedSession; profile: OffmatProfile }) {
 
 /** "Suggested: Tuesday, a day off the mat. Never a 4×4 the day before your Saturday sparring." */
 function placement(s: PlannedSession, ctx: WeekContext): string {
-  const day = weekdayName(s.day);
+  const name = weekdayName(s.day);
+  // It starts the sentence, and French days have no capital.
+  const day = name.charAt(0).toUpperCase() + name.slice(1);
   const p = ctx.placement;
   if (s.session.kind === 'hiit') return COPY.placeHiit(day, slotLabel(p.shortest));
   if (s.session.kind === 'force') return COPY.placeForce(day);

@@ -1,0 +1,16 @@
+{
+  "4×4 run #1": "Course 4×4 n° 1",
+  "4×4 run #2": "Course 4×4 n° 2",
+  "HIIT 20/10": "HIIT 20/10",
+  "Strength circuit #1": "Circuit force #1",
+  "Strength circuit #2": "Circuit force #2",
+  "IBJJF gi": "IBJJF gi",
+  "IBJJF no-gi": "IBJJF no-gi",
+  "Open France Judo BJJ (gi)": "Open JJB France Judo (gi)",
+  "Jujitsu ne-waza (JJIF rules)": "Jujitsu ne-waza (règles JJIF)",
+  "ADCC Open (no-gi)": "ADCC Open (no-gi)",
+  "Grappling Industries gi": "Grappling Industries gi",
+  "Grappling Industries no-gi": "Grappling Industries no-gi",
+  "Belt: {0} of 4 stripes taped (4×4 #1, 4×4 #2, HIIT, circuits)": "Ceinture : {0} barrette{=taped > 1 ? 's' : ''} sur 4 (4×4 #1, 4×4 #2, HIIT, circuits)",
+  "Off the mat": "Hors du tatami"
+}

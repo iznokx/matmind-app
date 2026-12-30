@@ -1,0 +1,12 @@
+{
+  "Grade 0 to 5": "Note de 0 à 5",
+  "Forgot": "Oublié",
+  "Recalled": "Retrouvé",
+  "Preview: ": "Aperçu : ",
+  "Preview: next review if you pick that grade": "Aperçu : prochaine révision si tu choisis cette note",
+  "Already reviewed today: logged only, next review unchanged": "Déjà révisée aujourd’hui : seulement enregistrée, prochaine révision inchangée",
+  "next review in {0}": "prochaine révision dans {0}",
+  "day": "jour",
+  "input, textarea, select, [contenteditable]": null,
+  "Enter": null
+}

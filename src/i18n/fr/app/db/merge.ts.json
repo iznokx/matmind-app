@@ -1,0 +1,9 @@
+{
+  "MergeRefusedError": null,
+  "one card twice": "la même fiche deux fois",
+  "a card is missing": "il manque une fiche",
+  "a card is gone": "une fiche n’existe plus",
+  "a reference page is not a card": "une page de référence n’est pas une fiche",
+  "a card changed since it was read": "une fiche a changé depuis sa lecture",
+  "nothing merged": "rien n’a été fusionné"
+}

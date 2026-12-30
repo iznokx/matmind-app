@@ -118,6 +118,7 @@ matmind/
 │                      ai/{client,prompts,schemas}.ts                    [F2]
 │                      routes/dedup.ts ai/dedupJudge.ts (§5, §6)         [dedup]
 │                      ai/formatFix.ts (the format fix's prompt, §6)      [ai fix]
+├── src/i18n/          lang.ts (the language, once per page) fr/ (French, per source file, §8)
 ├── src/app/           main.tsx App.tsx routes.tsx nav.ts                [F4]
 │   ├── db/            dexie.ts repo.ts                                  [F3]
 │   │                  devHook.ts (dev, vitest, VITE_SMOKE only: window.__matmindDb) [P5]
@@ -134,7 +135,7 @@ matmind/
 │   │                  searchCopy.ts recents.ts resultKeys.ts search.css
 │   │                  (§7 Search)
 │   ├── ui/            tokens.css fonts.css motion.ts theme.ts           [F4]
-│   │                  icons.tsx category.ts color.ts
+│   │                  icons.tsx category.ts color.ts masteryWords.ts
 │   │                  kit/* layout/TabBar.tsx video/*
 │   │                  useWallClock.ts hooks/useFinePointer.ts           [P3]
 │   │                  hooks/useMediaQuery.ts hooks/useSmartBack.ts      [P4]
@@ -196,6 +197,7 @@ matmind/
 │   │                  todayHero.mjs (+ .d.mts) — the week's sign, its button [weekly]
 │   │                  d1.ts (the local D1 reader: verify + notes:audit) [steps]
 │   ├── notes/         audit.ts (`npm run notes:audit`, §7 Library, §10)  [steps]
+│   ├── i18n/          texts.ts plugin.ts sheet.ts files.ts (`npm run i18n`, §8 Language)
 │   ├── format-eval/   run.ts cases.ts (`npm run eval:format`, paid, §6) [ai fix]
 │   ├── perf/          synthetic.mjs (+ .d.mts) — the 300-node graph     [P5]
 │   │                  verdict.mjs (+ .d.mts) — graph:perf's exit code   [P5]
@@ -3387,7 +3389,8 @@ notes:audit` (§2 scripts).
   line on Today and in the Review summary live; and **Belt**, an `InlineSelect` on the profile's
   synced `belt` (§3), the one the Rules division edits too: it colours the Off the mat belt; "Not
   set" only while none is), **Appearance** (Theme System / Dark / Light,
-  `matmind.theme`; Text size S / M / L / XL, `matmind.text-size` — every type size scales, taps
+  `matmind.theme`; Language English / Français,
+  `matmind.lang` (§8 Language); Text size S / M / L / XL, `matmind.text-size` — every type size scales, taps
   and spacing do not; "Reduce motion", `matmind.reduced-motion` — §8; and "Haptics",
   `matmind.haptics`, disabled where the browser cannot vibrate), **AI** (the AI toggle hides AI
   buttons), **Sync** (one row says where it stands, a sign and words, and is announced when it
@@ -4440,6 +4443,20 @@ swap`, fontsource's latin `unicode-range`) and a metrics-matched `'Inter Fallbac
     added on 2026-10-09 (234 scans, still clean). Item 3's review round 1 added its five targets (the name-first
     front, the reference row and editor, the reference page with and without `?test=1`): 90
     scans, still 0 blocking, 0 allowed, 0 warnings.
+
+- **Language** (English / French). The sources are written in English and stay the only place
+  copy is edited; `src/i18n/fr/<path>.json` maps each visible text of one source file to its
+  French, keyed by the English (`{0}`, `{1}` for a template's values; `{=n > 1 ? 's' : ''}` is
+  code, for agreements; `"one|many"` is a noun with its own plural; null is a text nobody reads).
+  The `french()` build plugin (`scripts/i18n/plugin.ts`) turns each into
+  `__fr ? 'French' : 'English'`, so both languages work offline and only words written in the code
+  change, never a learner's card. `src/i18n/lang.ts` picks the language once per page: Settings →
+  Language (`matmind.lang`, this device), else the browser's; a change reloads the page. It also
+  sets the French plural rule (0 is singular); `main.tsx` sets `<html lang>`. Dates and numbers
+  follow (`COPY_LOCALE`). Kept in English: quotes and titles of the official rulebooks, the notes
+  dialect's `If / When / Against / Otherwise` (§10), the Worker's own errors. The unit tests run
+  without the plugin; `tests/i18n.test.ts` fails on a visible text with no French, and
+  `npm run i18n` lists them.
 
 ## 9. SM-2 (exact port — parity is a hard requirement) [F1]
 

@@ -12,6 +12,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { FR } from '../i18n/lang';
 import { initTheme } from './ui/theme';
 import { initReducedMotion } from './screens/settings/motionStore';
 import { initTextSize } from './screens/settings/textSizeStore';
@@ -20,6 +21,9 @@ import { initHaptics } from './screens/settings/hapticsStore';
 import './db/devHook';
 import './ui/fonts.css';
 import './ui/tokens.css';
+
+// For screen readers, hyphenation and the browser's own translation offer.
+document.documentElement.lang = FR ? 'fr' : 'en';
 
 // data-theme is already set by the inline script in index.html; this keeps it
 // (and the theme-color meta) in sync with Settings and OS scheme changes.

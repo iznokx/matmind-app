@@ -1,0 +1,7 @@
+{
+  "Search the map": "Rechercher sur la carte",
+  "g-tool is-on": null,
+  "Filters, {0} on": "Filtres, {0} actif{=filterCount > 1 ? 's' : ''}",
+  "Filters": "Filtres",
+  "Tools": "Outils"
+}

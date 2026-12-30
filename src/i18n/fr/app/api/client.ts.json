@@ -1,0 +1,18 @@
+{
+  "ApiError": null,
+  "Bearer {0}": null,
+  "GET": null,
+  "Authentication required": "Connexion requise",
+  "PBKDF2": null,
+  "SHA-256": null,
+  "Unknown": null,
+  "GET /api/auth/status → {0}": null,
+  "POST": null,
+  "POST /api/auth/login → {0}": null,
+  "POST /api/auth/setup → {0}": null,
+  "POST /api/auth/change-password → {0}": null,
+  "POST /api/auth/logout-all → {0}": null,
+  "GET /api/export → {0}": null,
+  "POST {0} → {1}": null,
+  "POST {0} → empty body": null
+}

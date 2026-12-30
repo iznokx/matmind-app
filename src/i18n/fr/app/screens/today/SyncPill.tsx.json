@@ -1,0 +1,11 @@
+{
+  "Syncing…": "Synchronisation…",
+  "Sync now": "Synchroniser",
+  "Offline · {0} to send": "Hors ligne · {0} à envoyer",
+  "change": "modification",
+  "Offline": "Hors ligne",
+  "The last sync didn’t finish": "La dernière synchronisation n’a pas abouti",
+  "{0} not accepted": "{0} refusée{=deadLettered > 1 ? 's' : ''}",
+  "Open Settings": "Ouvrir les Réglages",
+  "{0} to send": "{0} à envoyer"
+}

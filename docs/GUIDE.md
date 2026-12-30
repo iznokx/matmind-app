@@ -244,7 +244,7 @@ across all 12 layers — with AI suggestions you approve per concept.
 ### ⚙️ Settings
 
 What you change most comes first: the weekly target, then the theme (System / Dark / Light),
-**Text size** (S / M / L / XL: every text scales, while tap targets and spacing stay put), Reduce
+**Language** (English or French: a new device starts in the browser's own), **Text size** (S / M / L / XL: every text scales, while tap targets and spacing stay put), Reduce
 motion and **Haptics**, one switch for every vibration (greyed out where the browser cannot
 vibrate), then the AI toggle. Under them, in plain words, where the sync stands, a one-tap backup,
 your stats, your account, and last a fresh copy of everything from the server.
@@ -289,7 +289,7 @@ between them, and cut instantly with reduced motion.
 Full contract in [**SPEC.md**](SPEC.md) — including the sync protocol rules and the
 migration algorithm, each traceable to an adversarial-review finding.
 
-**Verification**: 6,250 unit tests (incl. golden SM-2 parity against the legacy implementation,
+**Verification**: 6,255 unit tests (incl. golden SM-2 parity against the legacy implementation,
 a golden layout for the graph skeleton, and docs contracts that check the SPEC, this guide and
 the README against the code), a migration verifier with 25 assertions against the real legacy
 data, and a 53-step headless browser smoke (the review card's reveal and grade row, the

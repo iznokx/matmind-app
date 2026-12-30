@@ -1,0 +1,10 @@
+{
+  "not a rules question id": null,
+  "not a question revision": null,
+  "not an option code": null,
+  "not a Monday day key (YYYY-MM-DD)": null,
+  "not a canonical list of 1-12 position ids": null,
+  "not a registered off-mat entry with its canonical value": null,
+  "pk is not [row.scope, row.key]": null,
+  "pk is not row.id": null
+}

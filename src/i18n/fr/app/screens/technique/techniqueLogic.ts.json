@@ -1,0 +1,19 @@
+{
+  "Steps": "Étapes",
+  "Why": "Pourquoi",
+  "Flow": "Enchaînement",
+  "Video": "Vidéo",
+  "Not a review card": "Pas une fiche de révision",
+  "New": "Nouvelle",
+  "Due": "À réviser",
+  "Learning": "En apprentissage",
+  "Reviewing": "En révision",
+  "Mastered": "Maîtrisée",
+  "not studied yet": "pas encore étudiée",
+  "next review {0}": "prochaine révision {0}",
+  "Layer {0}": "Niveau {0}",
+  "Logged. Next review unchanged: already reviewed today": "Consigné. Prochaine révision inchangée : déjà révisée aujourd’hui",
+  "Graded {0}/5 — next review {1}": "Note {0}/5 — prochaine révision {1}",
+  "Graded {0}/5": "Note {0}/5",
+  "since {0}": "depuis {0}"
+}
