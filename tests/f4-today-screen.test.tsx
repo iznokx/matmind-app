@@ -47,7 +47,7 @@ import {
 import type { PositionRow, ReviewLogRow, TechniqueRow, WeeklyThemeRow } from '../src/shared/types';
 import { queueCount, REVIEW_BUTTON, TODAY_HERO } from '../scripts/lib/todayHero.mjs';
 import { displayMoments, displaySelectors } from './helpers/displayTier';
-import { installFakeDom } from './helpers/fakeDom';
+import { FakeElement, installFakeDom } from './helpers/fakeDom';
 import { code } from './helpers/staticImports';
 import { entryKind, listDir } from './helpers/walk';
 
@@ -828,6 +828,11 @@ describe('TabBar Review badge', () => {
     expect(TABBAR_TSX).toContain('const nowIso = now.toISOString();');
     expect(TABBAR_TSX).toContain('const queued = useDueCount(nowIso);');
     expect(TABBAR_TSX).toContain('<ReviewDueBadge nowIso={nowIso} />');
+  });
+
+  // The bar's moving pill measures itself as it unmounts (motion's layout animation).
+  Object.assign(FakeElement.prototype, {
+    getBoundingClientRect: () => ({ top: 0, left: 0, right: 0, bottom: 0, width: 0, height: 0 }),
   });
 
   /** A database whose every read rejects, like a connection lost mid-life. */

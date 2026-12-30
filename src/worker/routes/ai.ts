@@ -55,6 +55,7 @@ import {
   formatRequestText,
   retryRequestText,
 } from '../ai/formatFix';
+import { glmMessage, glmStream, type GlmMessage } from '../ai/glm';
 import {
   buildAskSystem,
   buildConceptsSystem,
@@ -77,9 +78,9 @@ import {
 } from '../ai/schemas';
 
 type CreateParams = Anthropic.Messages.MessageCreateParamsNonStreaming;
-type AiMessage = Anthropic.Messages.Message;
+type AiMessage = Anthropic.Messages.Message | GlmMessage;
 type BetaCreateParams = Anthropic.Beta.Messages.MessageCreateParamsNonStreaming;
-type BetaMessage = Anthropic.Beta.Messages.BetaMessage;
+type BetaMessage = Anthropic.Beta.Messages.BetaMessage | GlmMessage;
 
 export interface AiDeps {
   createMessage(env: Env, params: CreateParams): Promise<AiMessage>;
@@ -101,15 +102,22 @@ export interface AiDeps {
   ): Promise<BetaMessage>;
 }
 
-/** Production deps — the only place that actually talks to Anthropic. */
+/**
+ * Production deps — the only place that actually talks to a model: Claude where
+ * ANTHROPIC_API_KEY is set, else GLM on Workers AI (ai/glm.ts).
+ */
 export const liveAiDeps: AiDeps = {
   async createMessage(env, params) {
+    if (!env.ANTHROPIC_API_KEY) return glmMessage(env, params);
     return createAiClient(env).messages.create(params);
   },
   async createBetaMessage(env, params, signal) {
+    // GLM has neither the beta nor its fallback: glmInput leaves both out.
+    if (!env.ANTHROPIC_API_KEY) return glmMessage(env, params as CreateParams, signal);
     return createAiClient(env).beta.messages.create(params, signal ? { signal } : undefined);
   },
   async streamMessage(env, params, onText, signal) {
+    if (!env.ANTHROPIC_API_KEY) return glmStream(env, params, onText, signal);
     // The signal (client disconnect) aborts the upstream Anthropic stream so
     // opus output tokens stop being billed for nobody.
     const stream = createAiClient(env).messages.stream(params, signal ? { signal } : undefined);
@@ -234,9 +242,9 @@ export function createAiRoutes(deps: AiDeps = liveAiDeps): Hono<{ Bindings: Env 
   const routes = new Hono<{ Bindings: Env }>();
 
   routes.use('*', async (c, next) => {
-    if (!c.env.ANTHROPIC_API_KEY) {
+    if (!c.env.ANTHROPIC_API_KEY && !c.env.AI) {
       return c.json(
-        { error: 'AI is not configured on this server (missing ANTHROPIC_API_KEY).' },
+        { error: 'AI is not configured on this server (no AI binding, no ANTHROPIC_API_KEY).' },
         503,
       );
     }

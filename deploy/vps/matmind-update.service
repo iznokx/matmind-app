@@ -1,0 +1,23 @@
+[Unit]
+Description=Ship MatMind when main has a new commit
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=matmind
+EnvironmentFile=/etc/matmind/env
+StateDirectory=matmind
+StateDirectoryMode=0700
+# Installed by root: a commit can not change what runs here.
+ExecStart=/usr/local/lib/matmind/update.sh
+TimeoutStartSec=45min
+# The rest of the server goes first.
+Nice=15
+IOSchedulingClass=idle
+CPUWeight=20
+MemoryMax=3G
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes

@@ -11,6 +11,7 @@ import { aiRoutes } from './routes/ai';
 import { authPublicRoutes, authSessionRoutes } from './routes/auth';
 import { contentRoutes } from './routes/content';
 import { dedupRoutes } from './routes/dedup';
+import { mcpRoutes } from './routes/mcp';
 import { syncRoutes } from './routes/sync';
 
 const app = new Hono<{ Bindings: Env }>();
@@ -19,6 +20,9 @@ const app = new Hono<{ Bindings: Env }>();
 // credentials themselves (ai-check: a session OR the AUTH_TOKEN recovery
 // bearer).
 app.route('/api/auth', authPublicRoutes);
+
+// The owner's Claude (SPEC §6): its own key (MCP_KEY), never a session.
+app.route('/api/mcp', mcpRoutes);
 
 // Everything else — /api/health included — requires a live session bearer.
 app.use('/api/*', authMiddleware);

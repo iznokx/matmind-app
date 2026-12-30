@@ -24,6 +24,7 @@
 import { Hono } from 'hono';
 import { ulid } from 'ulid';
 import { createAiClient, MODEL_CAPTURE } from '../ai/client';
+import { glmMessage, MODEL_GLM } from '../ai/glm';
 import { AUTH_KDF_VERSION } from '../../shared/constants';
 import {
   authChangePasswordRequestSchema,
@@ -176,8 +177,8 @@ authPublicRoutes.get('/status', async (c) => {
 });
 
 /**
- * AI diagnostics: one minimal Haiku call to prove the ANTHROPIC_API_KEY secret
- * is set AND valid, without exposing any data. Gated by a live session OR the
+ * AI diagnostics: one minimal call to prove the AI answers (Claude where the
+ * ANTHROPIC_API_KEY secret is set, else GLM on Workers AI), without exposing any data. Gated by a live session OR the
  * break-glass AUTH_TOKEN (strictly less power than /setup, which that bearer
  * already unlocks) so it works for ops checks without a password.
  */
@@ -189,10 +190,18 @@ authPublicRoutes.get('/ai-check', async (c) => {
   const viaSession = viaRecovery ? null : await resolveSession(c.env.DB, bearer);
   if (!viaRecovery && viaSession === null) return c.json({ error: 'unauthorized' }, 401);
 
-  if (!c.env.ANTHROPIC_API_KEY) {
+  if (!c.env.ANTHROPIC_API_KEY && !c.env.AI) {
     return c.json({ ok: false, reason: 'missing-key' });
   }
   try {
+    if (!c.env.ANTHROPIC_API_KEY) {
+      const answer = await glmMessage(c.env, {
+        model: MODEL_GLM,
+        max_tokens: 1,
+        messages: [{ role: 'user', content: 'ping' }],
+      });
+      return c.json({ ok: true, model: answer.model });
+    }
     const client = createAiClient(c.env);
     const res = await client.messages.create({
       model: MODEL_CAPTURE,

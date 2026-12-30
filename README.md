@@ -78,7 +78,8 @@ npx wrangler d1 create matmind --update-config=false  # its id goes in wrangler.
 npx wrangler d1 migrations apply matmind --remote     # creates the empty tables
 npm run deploy                                        # prints your app's address
 npx wrangler secret put AUTH_TOKEN                    # a recovery key: openssl rand -hex 24
-npx wrangler secret put ANTHROPIC_API_KEY             # optional, turns the AI on
+npx wrangler secret put ANTHROPIC_API_KEY             # optional: Claude as the AI, else GLM (free)
+npx wrangler secret put MCP_KEY                       # optional, lets your own Claude in (/api/mcp)
 ```
 
 Then, on your phone:

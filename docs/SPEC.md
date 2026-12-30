@@ -1240,8 +1240,8 @@ retryAfterS}` (+ Retry-After header). Global, not per-IP. Each login counts itse
   `{passwordSet}`; `POST /api/auth/login` `{derivedKey, label?}` → `{sessionToken}` (401
   wrong / 409 not-set / 429 locked); `POST /api/auth/setup` `{derivedKey}` with the
   AUTH_TOKEN secret as bearer (constant-time) — creates OR resets the password and revokes
-  all sessions; `GET /api/auth/ai-check` (session OR recovery bearer) → one minimal Haiku
-  call proving the ANTHROPIC_API_KEY secret is valid — `{ok, model} | {ok:false, reason,
+  all sessions; `GET /api/auth/ai-check` (session OR recovery bearer) → one minimal
+  call proving the AI answers (Claude or GLM, §6) — `{ok, model} | {ok:false, reason,
 message?}` — ops diagnostic, no data exposed. Session-authed: `POST /api/auth/change-password` `{currentDerivedKey,
 newDerivedKey}` (403 on wrong current — NOT 401, so the client's global re-onboard handler
   stays quiet; revokes all other sessions), `POST /api/auth/logout`, `POST /api/auth/logout-all`
@@ -1491,6 +1491,22 @@ aId, bId}]}` (≤ 25 pairs, ≤ 50 cards, notes clipped to 1,200 characters and 
 
 Degradation: every AI feature wraps a working manual path (manual merge editing, manual
 concept tagging, manual 0-5 grade). Offline or error → inline message + manual path.
+
+**Which model answers** (owner decision 2026-12-30): with `ANTHROPIC_API_KEY` set, the Claude models
+above; without it, `@cf/zai-org/glm-4.7-flash` on Workers AI (the `AI` binding, `ai/glm.ts`), within
+the account's free daily allocation (10,000 neurons; past it Cloudflare answers an error until
+00:00 UTC). The routes build one call, in the Messages API's shape, and `glm.ts` turns it into GLM's
+and its answer back: same prompts, guards and filters. Its JSON schema is sent and also said in the
+prompt; it always reasons (trial on French notes, 2026-12-30: 21 of 21 filed right, against 2 of 7 without), so a note takes 10 to 40 s and about 70 neurons, and Fix with AI up to 2 minutes. `wrangler dev` calls the real model, which
+needs the account's workers.dev subdomain registered.
+
+**The Claude connector** (`POST /api/mcp`, `routes/mcp.ts`): the owner's own Claude, on their own
+subscription, reads and completes the deck. A stateless MCP server (streamable HTTP, plain JSON
+answers, no session; GET is 405). Its key is the `MCP_KEY` secret, sent as a bearer: unset → 404,
+wrong → 401, and it opens no other route. Tools: `get_deck`, `read_cards`, `list_inbox`,
+`create_position`, `update_position`, `create_technique`, `update_technique`,
+`finish_inbox_note`. Nothing deletes. A write goes through `applyMutations` under the sync lease (§4)
+with no base version, so the row it replaces is always archived in `revisions`.
 
 ## 7. Screens & routes (React Router 7 declarative, React.lazy per screen)
 

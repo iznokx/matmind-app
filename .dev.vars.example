@@ -1,3 +1,5 @@
 # Copy to .dev.vars for local development (.dev.vars is gitignored).
 AUTH_TOKEN=dev-token
 ANTHROPIC_API_KEY=
+# Lets your own Claude read and add cards (/api/mcp); empty = off.
+MCP_KEY=

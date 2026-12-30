@@ -289,7 +289,7 @@ between them, and cut instantly with reduced motion.
 Full contract in [**SPEC.md**](SPEC.md) — including the sync protocol rules and the
 migration algorithm, each traceable to an adversarial-review finding.
 
-**Verification**: 6,232 unit tests (incl. golden SM-2 parity against the legacy implementation,
+**Verification**: 6,250 unit tests (incl. golden SM-2 parity against the legacy implementation,
 a golden layout for the graph skeleton, and docs contracts that check the SPEC, this guide and
 the README against the code), a migration verifier with 25 assertions against the real legacy
 data, and a 53-step headless browser smoke (the review card's reveal and grade row, the
@@ -404,6 +404,21 @@ restore removes the new table too, and once the new worker is live the migration
 applied again (after the change counter is raised) before any device can sync or re-bootstrap.
 Prefer a forward migration to a restore.
 
+**Automatic updates** (`deploy/vps/`): a small Linux server can ship every push. Each 5 minutes a
+systemd timer looks at `main`; on a new commit it runs the checks and the tests, builds, applies
+the migrations and deploys. A failure leaves the version online, and a commit is tried 3 times. On
+the server, as root, with git and Node 20.19 or newer:
+
+```bash
+git clone https://github.com/OWNER/matmind-app.git /opt/matmind-setup
+bash /opt/matmind-setup/deploy/vps/install.sh  # asks for the Cloudflare account id and API token
+journalctl -u matmind-update -f                # follow it
+```
+
+The token: Cloudflare's "Edit Cloudflare Workers" template plus Account → D1 → Edit, limited to
+this account and zone. It is kept in `/etc/matmind/env`, read by root only. The phone shows "New
+version ready" by itself: when the app is opened, or brought back after 30 minutes.
+
 First-time setup on a fresh account, with the notes of the legacy repo. For an empty copy, skip
 the three seed lines (`npm run migrate` and the two files run over it): that is the README's path.
 
@@ -417,7 +432,8 @@ npm run deploy
 npx wrangler secret put AUTH_TOKEN        # break-glass RECOVERY token (openssl rand -hex 24):
                                           # used once to create your password in the app, and
                                           # again only if you ever forget it
-npx wrangler secret put ANTHROPIC_API_KEY # enables the AI features
+npx wrangler secret put ANTHROPIC_API_KEY # optional: Claude as the in-app AI (else GLM, free)
+npx wrangler secret put MCP_KEY           # lets your own Claude in: https://<your app>/api/mcp
 ```
 
 Then on Android: open the URL → the app walks you through **creating your password**

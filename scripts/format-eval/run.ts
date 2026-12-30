@@ -101,6 +101,8 @@ function countingDeps(tally: Tally, effort: Args['effort']): AiDeps {
           ? params
           : { ...params, output_config: { ...params.output_config, effort } };
       const message = await live(env, sent, signal);
+      // GLM answers when there is no key: free, so nothing to count.
+      if (!('usage' in message)) return message;
       tally.input += message.usage.input_tokens;
       tally.output += message.usage.output_tokens;
       tally.cacheRead += message.usage.cache_read_input_tokens ?? 0;

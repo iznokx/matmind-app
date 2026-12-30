@@ -12,7 +12,9 @@ declare namespace Cloudflare {
   interface Env {
     /** The recovery token: creates the password, or resets it (§5). */
     AUTH_TOKEN: string;
-    /** Turns the AI on; unset, every AI route answers that it is off (§6). */
+    /** Makes Claude the in-app AI; unset, Workers AI's GLM answers (§6). */
     ANTHROPIC_API_KEY: string;
+    /** Lets the owner's Claude in (/api/mcp, §6); unset, that route answers 404. */
+    MCP_KEY: string;
   }
 }
